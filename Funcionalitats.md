@@ -27,10 +27,19 @@
 ## IA
 
 - Xat multi-sessió amb streaming en viu i **materialització automàtica** de fitxers.
-- **Proveïdor** configurable: Ollama, LM Studio, OpenAI-compatible, Anthropic.
-- **Especiales** amb rol, model i temperatura propis.
+- **Proveïdor** configurable: Ollama, LM Studio, OpenAI-compatible, Anthropic, Venice… Les claus i URLs s'han **normalitzat** i els errors d'API (401/404/429) s'expliquen en català.
+- **Especialistes** amb rol, model i temperatura propis.
 - **Skills** i **MCP** (Model Context Protocol).
 - **Reintents automàtics** si l'equip es queda sense memòria/context (veure [[IA-en-NoOrbit]]).
+- **Catàleg d'IAs** (des de 0.6.0): mida aproximada de cada model, censura, visió, generació d'imatges/vídeo.
+- **Imatges al xat** (des de 0.6.0): es mostren, es copien al porta-retalls i s'enganxen (⌘V) com a entrada dels models amb visió; generació amb ComfyUI local o API.
+- **Orquestrador d'IAs externes legit** (des de 0.6.0): descobreix IAs locals i fa fallback en línia només amb tokens de l'usuari, etiquetant l'origen de cada resposta.
+
+## Navegador intern (des de 0.6.0)
+
+- Totes les IAs del xat poden obrir i llegir pàgines i **preguntar a IAs web** (DeepSeek, ChatGPT, Claude, Gemini, Perplexity, Grok) amb directrius `NB|…` — sense cap botó.
+- **Permís de l'usuari** abans de preguntar a una IA web; finestra sempre visible; el login el fa sempre la persona.
+- **El codi que retorna un xat web s'aprofita**: s'extreu en blocs estructurats i la IA local l'adapta i l'escriu al projecte (`@file:`). Veure [[IA-en-NoOrbit]].
 
 ## Extensions
 

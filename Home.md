@@ -18,7 +18,17 @@ Aquesta wiki documenta:
 ## Enllaços
 
 - Codi font: <https://github.com/jpuigbert/noorbit>
+- Releases i descàrregues: <https://github.com/jpuigbert/noorbit/releases>
 - Llicència: MIT (veure `LICENSE` i `NOTICE`)
+
+## Versions
+
+| Versió | Novetats | Descàrrega |
+|---|---|---|
+| **0.6.0** (actual) | Navegador intern per a totes les IAs (directrius `NB\|…`, amb permís de l'usuari), extracció i integració del codi dels xats web, imatges al xat, catàleg d'IAs, generació d'imatges (ComfyUI/API), orquestrador legit d'IAs externes, proveïdors robustos (Venice `venice-uncensored`, normalització de claus, errors explicats). | [Release v0.6.0](https://github.com/jpuigbert/noorbit/releases/tag/v0.6.0) |
+| 0.5.0 | Editor Monaco + terminal PTY, agent IA amb materialització en viu i reintents, mòbil natiu (Android/iOS), Blender, Unreal, extensions/skills/MCP, especialistes. | [Release v0.5.0](https://github.com/jpuigbert/noorbit/releases/tag/v0.5.0) |
+
+L'índex automàtic complet (totes les versions i assets) és l'asset `versions.json` de l'últim release. Les versions velles **mai s'esborren**: qui vulgui la 0.5.0 la pot descarregar del seu release.
 
 ## Nota sobre Monaco i VS Code
 

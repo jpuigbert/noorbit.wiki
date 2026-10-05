@@ -53,3 +53,30 @@ En equips lleugers (CPU, 8 GB), els models **quantitzats** (`q4`) amb **≤ 3 B 
 
 - **Ollama** local: `llama3.2:3b`, `qwen2.5-coder:3b`, `phi4-mini`.
 - **Remot** (API): qualsevol endpoint compatible OpenAI o Anthropic.
+
+## Navegador intern controlat per la IA (des de 0.6.0)
+
+**Totes** les IAs del xat (local, remota o experta) poden usar un navegador web intern sense cap botó: el model escriu una **directriu** en una línia i NoOrbit l'executa, li torna l'informe i el model continua:
+
+| Directriu | Què fa |
+|---|---|
+| `NB\|OBRIR\|https://…` | Obre una pàgina en segon pla. |
+| `NB\|LLEGIR\|` | Llegeix el text visible i els blocs de codi de la pàgina. |
+| `NB\|PREGUNTA_IA\|nom\|pregunta` | Pregunta dins del xat web d'una IA (deepseek, chatgpt, claude, gemini, perplexity, grok…). |
+| `NB\|ESTAT\|` / `NB\|TANCAR\|` | Consulta o tanca la finestra. |
+
+Regles legítimes: abans de `PREGUNTA_IA` la IA **demana permís a l'usuari** (a quina IA web i què preguntarà); la finestra sempre és **visible** perquè l'usuari vegi la pregunta i hi faci **el seu login** amb el seu compte. NoOrbit no llegeix mai cookies, tokens ni sessions alienes.
+
+### El codi dels xats web s'aprofita
+
+Quan la resposta d'una IA web (o d'una pàgina qualsevol) conté blocs de codi, NoOrbit els extreu **estructurats** (amb el llenguatge, fins a 12 blocs) i els entrega a la IA local amb una instrucció explícita: **revisar-los** (no creure'ls cecs), adaptar-los i emetre'ls amb `@file:` — i la materialització automàtica els escriu com a fitxers reals del projecte. Si un bloc ve retallat, la IA el completa amb criteri.
+
+## Imatges al xat (des de 0.6.0)
+
+Les imatges de les respostes es mostren en línia; es poden **copiar al porta-retalls** i **adjuntar/enganxar (⌘V)** al xat com a entrada dels models amb visió. La generació i manipulació d'imatges usa **ComfyUI local** (si la RAM ho permet) o una **API en línia amb la teua clau**.
+
+## Catàleg d'IAs i proveïdors (des de 0.6.0)
+
+- **Menú IA → Catàleg**: abans de descarregar un model veus la seva **mida aproximada**, si és sense censura, si té **visió** i si genera **imatges o vídeo**.
+- **Orquestrador legit**: NoOrbit descobreix instal·lacions locals (Ollama, LM Studio, llama.cpp…) i, si no n'hi ha, fa fallback en línia **només amb tokens propis de l'usuari**, etiquetant sempre l'origen de cada resposta.
+- **Claus robustes**: els tokens s'han normalitzat (espais al principi/final, URLs amb doble barra, sufixos `/chat/completions`…), Venice usa `venice-uncensored` amb base `https://api.venice.ai/api/v1`, i els errors 401/404/429 s'expliquen en català amb la correcció concreta. Hi ha **migració automàtica** de configuracions velles en arrencar.
