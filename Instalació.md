@@ -14,7 +14,32 @@ L'**última versió (0.6.0)** i totes les anteriors són a <https://github.com/j
 
 - Les **versions velles no s'esborren mai**: la 0.5.0 completa és a <https://github.com/jpuigbert/noorbit/releases/tag/v0.5.0>.
 - L'índex automàtic de **totes** les versions i els seus enllaços és l'asset **`versions.json`** de l'últim release.
-- macOS: com que l'app no està signada, la primera vegada fes **clic dret → Obre**, o `xattr -d com.apple.quarantine /Applications/NoOrbit.app`.
+
+## macOS — primera arrencada (app no signada)
+
+NoOrbit no està signada amb Developer ID ni notaritzada per Apple (requereix un compte de desenvolupador de 99 $/any). *Gatekeeper* la bloqueja el primer cop. **No és un error**: és el comportament esperat. 3 maneres d'activar-la:
+
+**Mètode 1 — Clic dret → Obre (recomanat)**
+1. Obre el `.dmg` i arrossega **NoOrbit** a **Aplicacions**.
+2. Al Finder: **clic dret** (o `Control`+clic) sobre **NoOrbit.app** → **Obre**.
+3. Al diàleg *«No es pot verificar el desenvolupador»* prem **Obre**.
+4. Només cal fer-ho un cop; després, doble clic normal.
+
+**Mètode 2 — Configuració del Sistema** (si el clic dret no mostra el botó Obre)
+1. Fes doble clic a NoOrbit (la refusarà; és normal).
+2. **Configuració del Sistema → Privadesa i seguretat** → apartat **Seguretat**.
+3. Hi apareixerà *«S'ha bloquejat NoOrbit.app perquè prové d'un desenvolupador no identificat»* → prem **Obre de totes maneres** i escriu la contrasenya.
+
+**Mètode 3 — Terminal** (treu l'atribut de quarantena)
+```bash
+xattr -dr com.apple.quarantine /Applications/NoOrbit.app
+```
+
+**Si diu «NoOrbit està malmès i no es pot obrir»**: o bé la descàrrega s'ha tallat (torna-la a descarregar i compara el SHA-256 amb l'asset del Release), o bé has executat la app des del volum temporal del `.dmg` sense moure-la a Aplicacions primer.
+
+**Apple Silicon (M1–M4)**: no cal res addicional — el DMG universal ja conté el codi natiu arm64; el bloqueig és el mateix Gatekeeper.
+
+**Signatura futura**: el workflow de CI ja prepara els binaris; per eliminar aquests passos manuals només falta afegir-hi els secrets `APPLE_SIGNING_IDENTITY`, `APPLE_ID` i `APPLE_APP_SPECIFIC_PASSWORD` i activar `cargo sign` + notarització al build de macOS.
 
 ## Requisits
 
