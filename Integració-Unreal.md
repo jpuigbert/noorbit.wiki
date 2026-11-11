@@ -2,12 +2,13 @@
 
 NoOrbit es connecta a **Unreal Engine** (5.x) a través del **Remote Control API** i un *bootstrap* Python.
 
-## Setup
+## Setup (des de la 0.71.4, quasi tot automàtic)
 
-1. Instal·lació dels components: `scripts/install-unreal.sh` (detecta l'engine, prepara el projecte, configura Remote Control).
-2. Al projecte Unreal, activa el plugin **Remote Control** i **Remote Control API**.
-3. A **Project Settings → Remote Control**, habilita el servidor (per defecte 127.0.0.1:6766).
-4. A NoOrbit, obre el panell **Unreal** i prem **Connect**.
+1. Selecciona el fitxer `.uproject` al panell **Unreal** (o deixa que NoOrbit el trobi sol a la carpeta del projecte obert) i prem **Connecta**.
+2. NoOrbit **activa sol** els plugins `PythonScriptPlugin` + `RemoteControl` al `.uproject` (amb còpia de seguretat `.uproject.bak`), arrenca l'editor amb `-ExecutePythonScript` (bootstrap que obre el servidor de Remote Control al port 30010) i espera la connexió.
+3. Un **watchdog cada 5 s** detecta quan l'editor ja està en marxa (o quan el tanques) sense clicar res.
+
+Manual (només si alguna cosa falla): al projecte Unreal, activa els plugins **Remote Control** i **Python Editor Script Plugin**, i a **Window → Virtual Production → Remote Control** prem «Enable Remote Control» (servidor HTTP al port 30010).
 
 ## Capacitats
 
