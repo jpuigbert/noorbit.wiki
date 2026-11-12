@@ -2,13 +2,13 @@
 
 ## Binaris precompilats (Releases)
 
-L'**última versió (0.71.4-alpha)** i totes les anteriors són a <https://github.com/jpuigbert/noorbit/releases>. Cada release s'autocompila per a **macOS (universal Intel + Apple Silicon), Windows i Linux (deb/rpm/AppImage)** amb GitHub Actions.
+L'**última versió (0.71.7-alpha)** i totes les anteriors són a <https://github.com/jpuigbert/noorbit/releases>. Cada release s'autocompila per a **macOS (universal Intel + Apple Silicon), Windows i Linux (deb/rpm/AppImage)** amb GitHub Actions.
 
-| Sistema | Fitxer (0.71.4-alpha) |
+| Sistema | Fitxer (0.71.7-alpha) |
 |---|---|
-| macOS (universal, Intel + Apple Silicon) | `NoOrbit_0.71.4-alpha_universal.dmg` |
-| Windows | `NoOrbit_0.71.4-alpha_x64-setup.exe` |
-| Linux deb / rpm / AppImage | `NoOrbit_0.71.4-alpha_amd64.deb` / `NoOrbit-0.71.4-alpha-1.x86_64.rpm` / `NoOrbit_0.71.4-alpha_amd64.AppImage` |
+| macOS (universal, Intel + Apple Silicon) | `NoOrbit_0.71.7-alpha_universal.dmg` |
+| Windows | `NoOrbit_0.71.7-alpha_x64-setup.exe` |
+| Linux deb / rpm / AppImage | `NoOrbit_0.71.7-alpha_amd64.deb` / `NoOrbit-0.71.7-alpha-1.x86_64.rpm` / `NoOrbit_0.71.7-alpha_amd64.AppImage` |
 
 - Les **versions velles no s'esborren mai**: la 0.5.0 completa és a <https://github.com/jpuigbert/noorbit/releases/tag/v0.5.0>.
 - L'índex automàtic de **totes** les versions i els seus enllaços és l'asset **`versions.json`** de l'últim release.
