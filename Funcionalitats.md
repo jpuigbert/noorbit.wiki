@@ -24,8 +24,20 @@
 - Terminal integrat (xterm.js) connectat a un PTY real via backend Rust.
 - Multi-sessió i redimensionat.
 
+## Interfície multi-pantalla (des de 0.71.11)
+
+- **Panells redimensionables**: la barra lateral, el panell dret i el terminal tenen nanses d'arrossegament (estil VS Code); la mida es recorda entre sessions i el doble clic restableix el valor per defecte.
+- **Finestres separades**: el xat de l'Agent i el terminal es poden obrir en una **finestra pròpia** a qualsevol pantalla (monitor extern…). La geometria es recorda, el tema se sincronitza en directe i en tancar-la el panell es reenganxa net al programa.
+
+## Treball autopilotat (des de 0.71.11)
+
+- **Jam autònoma multi-dia**: construeix jocs en fins a **7 dies** amb barra de progrés, ETA i hora de fin estimada en viu; supervisor de memòria i represa.
+- **Temps personalitzable**: presets o valor exacte (minuts/hores/dies) a la Jam, WordPress i qualsevol projecte.
+- **Millora de WordPress i de QUALSEVOL projecte**: la IA busca millores i bugs i els implementa sola durant el temps triat, amb recerca web headless — l'usuari no toca el PC. Veure [[Treball-autopilotat]].
+
 ## IA
 
+- **IA nativa integrada** (des de 0.71.10): NoOrbit respon **només instal·lant-lo** — matemàtiques, coneixement i conversa sense baixar models ni GPU; és el fallback garantit quan no hi ha Ollama ni proveïdors en línia.
 - Xat multi-sessió amb streaming en viu i **materialització automàtica** de fitxers.
 - **Proveïdor** configurable: Ollama, LM Studio, OpenAI-compatible, Anthropic, Venice… Les claus i URLs s'han **normalitzat** i els errors d'API (401/404/429) s'expliquen en català.
 - **Especialistes** amb rol, model i temperatura propis.
@@ -62,6 +74,6 @@
 
 - Català com a idioma base, extensible a altres (fitxers JSON a `apps/desktop/src/i18n/locales/`).
 
-## Ayuda integrada
+## Ajuda integrada
 
 - Manual en català des de **Help → Manuals**.

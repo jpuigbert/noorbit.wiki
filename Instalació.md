@@ -2,20 +2,22 @@
 
 ## Binaris precompilats (Releases)
 
-L'**última versió (0.71.7-alpha)** i totes les anteriors són a <https://github.com/jpuigbert/noorbit/releases>. Cada release s'autocompila per a **macOS (universal Intel + Apple Silicon), Windows i Linux (deb/rpm/AppImage)** amb GitHub Actions.
+L'**última versió (0.71.11-alpha)** i totes les anteriors són a <https://github.com/jpuigbert/noorbit/releases>. Cada release s'autocompila per a **macOS (universal Intel + Apple Silicon), Windows i Linux (deb/rpm/AppImage)** amb GitHub Actions.
 
-| Sistema | Fitxer (0.71.7-alpha) |
-|---|---|
-| macOS (universal, Intel + Apple Silicon) | `NoOrbit_0.71.7-alpha_universal.dmg` |
-| Windows | `NoOrbit_0.71.7-alpha_x64-setup.exe` |
-| Linux deb / rpm / AppImage | `NoOrbit_0.71.7-alpha_amd64.deb` / `NoOrbit-0.71.7-alpha-1.x86_64.rpm` / `NoOrbit_0.71.7-alpha_amd64.AppImage` |
+| Sistema | Fitxer (0.71.11-alpha) | Instal·lació |
+|---|---|---|
+| macOS (universal, Intel + Apple Silicon) | `NoOrbit_0.71.11-alpha_universal.dmg` | Doble clic al DMG → **arrossega NoOrbit a Aplicacions** |
+| Windows | `NoOrbit_0.71.11-alpha_x64-setup.exe` | Doble clic (instal·lador NSIS, usuari actual) |
+| Linux deb / rpm / AppImage | `NoOrbit_0.71.11-alpha_amd64.deb` / `NoOrbit-0.71.11-alpha-1.x86_64.rpm` / `NoOrbit_0.71.11-alpha_amd64.AppImage` | `sudo apt install ./NoOrbit_…_amd64.deb` / `sudo rpm -i …` / `chmod +x` i doble clic |
 
 - Les **versions velles no s'esborren mai**: la 0.5.0 completa és a <https://github.com/jpuigbert/noorbit/releases/tag/v0.5.0>.
 - L'índex automàtic de **totes** les versions i els seus enllaços és l'asset **`versions.json`** de l'últim release.
 
-## macOS — primera arrencada (app no signada)
+## macOS — arrossegar i instal·lar (DMG universal)
 
-NoOrbit no està signada amb Developer ID ni notaritzada per Apple (requereix un compte de desenvolupador de 99 $/any). *Gatekeeper* la bloqueja el primer cop. **No és un error**: és el comportament esperat. 3 maneres d'activar-la:
+El DMG universal conté la `.app` **signada ad-hoc** (`codesign --sign -`) i un accés directe a **Aplicacions**: obre'l, **arrossega NoOrbit a Aplicacions** i llestos. El mateix DMG serveix per a **Intel i Apple Silicon** (codi natiu d'ambdues arquitectures).
+
+NoOrbit no està signada amb Developer ID ni notaritzada per Apple (requereix un compte de desenvolupador de 99 $/any). *Gatekeeper* pot bloquejar-la el primer cop. **No és un error**: és el comportament esperat. 3 maneres d'activar-la:
 
 **Mètode 1 — Clic dret → Obre (recomanat)**
 1. Obre el `.dmg` i arrossega **NoOrbit** a **Aplicacions**.
@@ -64,12 +66,12 @@ pnpm tauri build
 
 El binari resultant apareix a `apps/desktop/src-tauri/target/release/bundle/`.
 
-## Primers arrencada
+## Primera arrencada
 
 1. Obre o crea un projecte des de **File → Open Folder** o **New Project**.
-2. Configura una IA a **Settings → Providers** (local Ollama / LM Studio, o remot OpenAI/Anthropic-compatible).
+2. **No cal configurar res per començar**: des de la 0.71.10 NoOrbit porta una **IA nativa integrada al binari** (matemàtiques, coneixement i conversa, sense GPU ni descàrregues) i el xat hi cau automàticament si no hi ha Ollama ni cap proveïdor en línia. Opcionalment, configura una IA a **Settings → Providers** (local Ollama / llama.cpp / LM Studio, o remot OpenAI/Anthropic-compatible).
 3. Obre el panell **Agent** (barra lateral) per xatejar amb la IA i generar fitxers.
-4. Opcional: connecta **Blender** o **Unreal** des del panell dret (veure [[Integració-Blender]] i [[Integració-Unreal]]).
+4. Opcional: connecta **Blender** o **Unreal** des del panell dret (veure [[Integració-Blender]] i [[Integració-Unreal]]), o deixa que la IA treballi sola ([[Treball-autopilotat]]).
 
 ## Instal·lació per plataformes mòbils
 

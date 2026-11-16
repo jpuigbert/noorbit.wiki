@@ -47,10 +47,24 @@ Si **els quatre** intents fallen, apareix l'avís:
 
 El botó **Atura** interromp immediatament el streaming i surt del bucle de reintents. La cancel·lació **no** es considera error i no s'intenta de nou.
 
+## IA nativa integrada (des de 0.71.10)
+
+NoOrbit porta una **IA nativa dins del binari** (motor simbòlic en Rust): respon **només instal·lant l'app**, sense baixar cap model ni motor i sense GPU.
+
+- Resol **matemàtiques** (avaluador amb funcions, constants i notació científica), consulta el seu **cervell de coneixement** i manté **conversa**.
+- És el **fallback garantit**: si no hi ha Ollama en marxa ni cap proveïdor en línia amb token, el xat cau a la nativa en lloc de fallar.
+- **Aprèn** de les lliçons destil·lades de les converses i es **reprograma en silenci** quan li demanes millorar un àmbit («millora el context matemàtic»): delega la generació de coneixement en una IA open-source ja disponible (model local o proveïdor gratuït) en una sessió aïllada; el cervell es guarda a `native_brain.json` (persistent i deduplicat).
+- Al gestor de proveïdors apareix com «**IA nativa de NoOrbit**» amb el badge **Integrada**: no es pot esborrar ni editar, només activar/desactivar i provar.
+
+## Treball autopilotat
+
+A més del xat, NoOrbit pot treballar **sol** durant un temps triat (Jam de jocs multi-dia, millora de temes WordPress i de qualsevol projecte), amb barra de progrés, ETA i recerca web headless. Veure [[Treball-autopilotat]].
+
 ## Models recomanats
 
 En equips lleugers (CPU, 8 GB), els models **quantitzats** (`q4`) amb **≤ 3 B paràmetres** responen en segons. Models més grans triguen minuts i poden excedir la RAM.
 
+- **Sense Ollama** (des de 0.71.7): motor **llama.cpp** integrat — instal·la'l amb un clic, cerca i baixa GGUF del mirror **Hugging Bay** (amb cua, cancel·lació, verificació SHA-256 i destí a triar, fins i tot un disc extern) i xateja-hi com un proveïdor local.
 - **Ollama** local: `llama3.2:3b`, `qwen2.5-coder:3b`, `phi4-mini`.
 - **Remot** (API): qualsevol endpoint compatible OpenAI o Anthropic.
 
