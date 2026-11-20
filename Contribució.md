@@ -4,7 +4,7 @@ Gràcies per interessar-te a millorar NoOrbit! Aquesta pàgina recull les conven
 
 ## Configura el teu entorn
 
-Vegeu [[Instal·lació]].
+Vegeu [[Instalació]].
 
 ## Estil de codi
 
