@@ -44,8 +44,46 @@ Tancar el diàleg **no atura la feina**: el motor continua en segon pla i, en re
 
 El backend (`project_work`) rota els focus de millora a cada passada (bugs → rendiment → accessibilitat/UX → SEO/documentació → seguretat → noves funcionalitats → qualitat/tests), consulta els fitxers reals del projecte i escriu els canvis directament. Els errors d'una passada no aturen el bucle: es registren i es continua.
 
+## El motor de la Jam (des de 0.71.13)
+
+Al panell Jam es tria **el motor** del projecte:
+
+| Motor | Notes |
+|---|---|
+| **🎮 Godot 4** | el *planner* l'escriu com a «Godot 4 / GDScript» |
+| **🦀 Bevy (Rust)** | el *planner* l'escriu com a «Rust + ECS» (no «bevy» a secas), perquè el model escrigui codi compatible |
+| **🎬 Unreal 5** | amb build i scripts Python |
+| **🧊 Blender** | per a contingut 3D |
+| **Unity**, **🌐 Web / HTML** | per a jocs de navegador |
+
+Amb Godot i Bevy, la Jam pot **verificar** el que ha fet: `@godot: import` reimporta els
+actius, `@godot: run` arrenca l'escena i `@bevy: build` compila el projecte Rust — l'error
+torna al model, que el pot corregir.
+
+El botó **«Obre al motor»** obre el projecte a l'editor corresponent (Godot, Bevy via
+Terminal amb `cargo run`, o Unreal).
+
+## Quina IA treballa (des de 0.71.13)
+
+El capçal del panell Jam mostra **el proveïdor i el model reals** que estan treballant
+(p. ex. «OpenAI · gpt-4o-mini», «Ollama · llama3», «IA nativa de NoOrbit»). És el
+**mateix** que rep el procés fill: si Ollama no és en marxa, hi ha la mateixa caiguda que
+al xat (el primer proveïdor en línia amb clau i, si no n'hi ha cap, la IA integrada).
+
+## «Atura» atura de debò (des de 0.71.13)
+
+- La fase de **pla** és cancel·lable: el token es mira de debò i el botó reflecteix
+  l'estat («Aturant…»).
+- L'agent fill **ni tan sols arrenca** si l'aturada ja s'ha demanat.
+- La fase de pla té un sostre de temps per damunt del pressupost del planner, perquè els
+  seus reintents no es perdin.
+- **Només hi pot haver una Jam a la vegada**: es reserva amb un compare-and-swap abans de
+  qualsevol espera, de manera que dues finestres no poden colar-se alhora al mateix
+  repositori.
+
 ## Veure també
 
 - [[Funcionalitats]] — vista general de l'aplicació.
 - [[IA-en-NoOrbit]] — xat, materialització en viu i reintents automàtics.
+- [[Integració-Godot-i-Bevy]] — motors de primera classe i el pont d'actius.
 - [[Instalació]] — binaris per a macOS, Windows i Linux.

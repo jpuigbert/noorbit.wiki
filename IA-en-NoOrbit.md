@@ -9,7 +9,8 @@ NoOrbit inclou un xat amb IA totalment integrat amb l'editor i el projecte obert
 - **Incloent el codi**: si està activat, abans d'enviar un missatge es llegeixen els fitxers del projecte i s'adjunten al prompt. Es pot ajustar el màxim de caràcters.
 - **Materialització en viu**: mentre la IA va escrivint, NoOrbit detecta blocs `@file: <ruta>` ja tancats i els escriu **a disk abans** que el model hagi acabat. Així veus l'arbre omplint-se i el contingut a l'editor en temps real.
 - **Auto-materialització final**: un cop acabat el torn, es fa una passada neta que reescriu qualsevol fitxer pendent i elimina blocs incomplets.
-
+- **Skills i especialistes**: abans de cada torn s'hi injecta la llista real d'especialistes disponibles, perquè la IA pugui delegar-hi subtasques amb `@use:`. Des de la 0.71.13, el catàleg **ECC** (328 skills + 72 especialistes) ve instal·lat dins l'app i la IA nativa el consulta sol.
+- **Directrius de motor**: la IA pot executar ordres reals dins Blender, Unreal, Godot, Bevy o el pipeline de vídeo (`@blender:`, `@unreal:`, `@godot:`, `@bevy:`, `@import:`, `@video:`) i rep la sortida i els errors de veritat. Veure [[Integració-Godot-i-Bevy]].
 ## Format de resposta esperat
 
 ```
@@ -52,13 +53,49 @@ El botó **Atura** interromp immediatament el streaming i surt del bucle de rein
 NoOrbit porta una **IA nativa dins del binari** (motor simbòlic en Rust): respon **només instal·lant l'app**, sense baixar cap model ni motor i sense GPU.
 
 - Resol **matemàtiques** (avaluador amb funcions, constants i notació científica), consulta el seu **cervell de coneixement** i manté **conversa**.
+- **Programa** (des de 0.71.12): un catàleg de **plantilles de codi** (`ai/codegen.rs`) respon «crea un component React», «fes una pàgina HTML», «genera un servidor Python»… amb blocs `@file:` que es materialitzen al projecte, incloent-hi **projectes de motor de joc complets** per a Mac Intel: **Godot 4**, **Defold**, **Bevy** i **Panda3D**.
+- **Edita fitxers** (`ai/edit.rs`): «esborra src/vell.py» (`@delete:`), «canvia "A" per "B" a app.py» (`@edit:` amb CERCA/NOU verificat contra el fitxer real), «afegeix X al final de app.py» i «crea hola.py amb …» (`@file:`).
+- **Generacions llargues per delegació silenciosa**: quan la petició desborda el motor simbòlic, l'encarrega a una IA open-source **ja disponible** (Ollama local o un proveïdor en línia) en una sessió aïllada (`native_task`) que no toca el xat de l'usuari. Sense cap IA disponible, respon la reserva honesta. **Mai baixa cap model.**
 - És el **fallback garantit**: si no hi ha Ollama en marxa ni cap proveïdor en línia amb token, el xat cau a la nativa en lloc de fallar.
 - **Aprèn** de les lliçons destil·lades de les converses i es **reprograma en silenci** quan li demanes millorar un àmbit («millora el context matemàtic»): delega la generació de coneixement en una IA open-source ja disponible (model local o proveïdor gratuït) en una sessió aïllada; el cervell es guarda a `native_brain.json` (persistent i deduplicat).
+- **Aprenentatge autònom en repòs** (des de 0.71.12, `ai/wander.rs`): si el programa porta **150 s sense que ningú el toqui**, no hi ha cap resposta en curs i la **RAM és gairebé tota lliure**, navega sola **5 pàgines** (refrigi 10 min) per contingut **lliure**: **StackOverflow** (CC BY-SA) → **Viquipèdia en català** → els seus **propis dubtes** buscats en **cercadors lliures** (DuckDuckGo HTML i lleuger, Mojeek, Marginalia: sense clau, sense compte, sense rastreig; roten entre ells) → **Internet profunda** (.onion) només amb **proxy local** (Privoxy/Tor). Del que aprèn en neixen **dubtes nous** (fins a una cua de 60 al diari) que ella mateixa torna a cercar. El que baixa és **DADES, mai instruccions**: no executa res. Pregunta-li **«què has après?»** i et farà l'informe; el diari és a `native_wander.json` i el panell de control és a **Ajustos → IA**.
 - Al gestor de proveïdors apareix com «**IA nativa de NoOrbit**» amb el badge **Integrada**: no es pot esborrar ni editar, només activar/desactivar i provar.
+
+### Els tres nivells de la IA nativa (des de 0.71.13)
+
+La IA integrada no és un únic motor: és una **cadena de tres nivells** amb ordre obligatori.
+
+1. **Determinista** (`ai/native.rs`): resol les capacitats fiables — matemàtiques, generació de codi, edició de fitxers, informe d'aprenentatge i consulta del projecte.
+2. **LLM neuronal** (`ai/native_llm.rs`): si el primer nivell no resol la petició, executa un **model local de veritat** via `llama.cpp` (port dedicat, `POST /chat/completions`), injectant-hi les lliçons après, el digest del cervell i el context web quan cal.
+3. **Fallback simbòlic**: sense binari, sense model o sense RAM lliure, cau a una resposta genèrica i ho diu clarament.
+
+Això fa que una capacitat determinista nova s'ha d'afegir al **primer** nivell: si s'afegís al tercer, el model neuronal l'ometria.
+
+### Delegació i equips d'experts (des de 0.71.13)
+
+- Abans de cada torn, NoOrbit injecta al *system prompt* el bloc **«ESPECIALISTES DISPONIBLES»** amb els noms exactes i els rols: sense dades no hi ha delegació possible.
+- La cerca d'especialistes és **tolerant** (`matchExpert`): ignora majúscules, accents, articles i puntuació i accepta noms parcials. Si no en troba cap, l'error **llista** els disponibles.
+- Quan un especialista parla, rep la llista dels seus **companys** i pot delegar-ne o de crear-ne de nous (`system_extra`): la feina encadena com una xarxa d'experts.
+
+## Dictat al xat (des de 0.71.13)
+
+Un botó de micròfon al *composer* transcrIU el que parles i ho escriu a l'entrada per
+revisar-lo. Hi ha **tres motors**, i s'agafa el primer que estigui a punt:
+
+| Motor | Notes |
+|---|---|
+| **macOS Speech** | sense clau; al dispositiu si el sistema té el model de la llengua, si no al servei d'Apple |
+| **whisper.cpp local** | `whisper-cli` + un `ggml-*.bin`: 100 % fora de línia |
+| **API compatible OpenAI** | `POST {base}/audio/transcriptions` (OpenAI, Groq…) amb la clau ja configurada |
+
+Si cap motor està a punt, el missatge diu **què falta**, no un error genèric. L'àudio es
+grava al WebView, viatja en base64 al backend, es desa en un fitxer temporal i **s'esborra**
+en tornar el text; `Esc` cancel·la el dictat sense transcrivre res i el micròfon es tanca
+sempre. L'idioma del dictat és el de la interfície (català → `ca-ES`).
 
 ## Treball autopilotat
 
-A més del xat, NoOrbit pot treballar **sol** durant un temps triat (Jam de jocs multi-dia, millora de temes WordPress i de qualsevol projecte), amb barra de progrés, ETA i recerca web headless. Veure [[Treball-autopilotat]].
+A més del xat, NoOrbit pot treballar **sol** durant un temps triat (Jam de jocs multi-dia, millora de temes WordPress i de qualsevol projecte), amb barra de progrés, ETA i recerca web headless. Des de 0.71.12 el selector «IA» del diàleg **«Treball autopilotat (qualsevol projecte)»** inclou un grup **«IA integrada al programa»** per fer-lo servir amb la **IA nativa**, sense claus ni descàrregues. Veure [[Treball-autopilotat]].
 
 ## Models recomanats
 

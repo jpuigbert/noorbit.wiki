@@ -8,8 +8,10 @@ noorbit/
 │   ├── src/              ← frontend React/TypeScript
 │   ├── src-tauri/        ← backend Rust
 │   └── package.json
+├── crates/               ← biblioteques Rust compartides (jam, planner, git, guardian, persistence, reporter, lessons, memguard, blender-import…)
 ├── blender-scripts/      ← add-on Python per Blender
 ├── unreal-scripts/      ← bootstrap per Unreal
+├── docs/                 ← imatges SVG de la documentació (hero, arquitectura, pont d'actius)
 ├── scripts/              ← instal·ladors (install-unreal.sh)
 └── tools/                ← eines de build (make-icons.mjs)
 ```
@@ -37,7 +39,14 @@ noorbit/
 | `api/` | Cliente HTTP i endpoints compartits. |
 | `autonomous/` | Execució de tasques autònomes. |
 | `blender/` | Client socket + `auto_connect.rs`. |
-| `unreal/` | Client, builder, launcher, python, remote_control, commands. |
+| `unreal/` | Client, builder, launcher, python, remote_control, commands, `mcp.rs` (client MCP), `agent.rs` (orquestrador One-Click). |
+| `godot/` | Detecció del `project.godot`, versió del binari, importació d'actius i reimport headless. |
+| `bevy/` | Detecció del `Cargo.toml` amb `bevy`, estat del toolchain i importació d'actius. |
+| `engine_tools.rs` | Motor de **directrius** de l'IA: `@blender:`, `@blender-headless:`, `@blender-video:`, `@unreal:`, `@unreal-py:`, `@godot:`, `@bevy:`, `@import:`, `@video:`. Executa, recull la sortida i la torna al model. |
+| `engine_bridge.rs` | **Pont d'actits**: resol la ruta de l'exportació (`EngineWork/Exports/`) i l'importa al motor detectat (Godot / Bevy / Unreal). |
+| `engine_open.rs` | Detecció del motor del projecte i `open_project_in_engine` (obrir l'editor de Godot, `cargo run` de Bevy o l'editor d'Unreal). |
+| `video/` | Muntatge, director amb autocrítica, render amb `ffmpeg` i exportació. |
+| `voice/` | Dictat al xat: macOS Speech, whisper.cpp local i proveïdors OpenAI-compatible. |
 | `computer/` | Control d'escriptori remot. |
 | `experts/` | Especialistes amb rol i model propis. |
 | `lsp/` | Pont amb servidors LSP. |
@@ -53,6 +62,17 @@ noorbit/
 - **Streaming IA**: backend emet `ai://chunk` etiquetat per `sessionId`; `agentStore.appendStream` acumula al `stream` del xat i **crida `scheduleLiveMaterialize`** per escriure fitxers a disk **en viu** mentre el text arriba.
 - **Progrés agent**: `agent://progress` per fases; `task://state` per tasques llargues.
 - **Invoke**: comandaments Rust cridats des de TS via `invoke("name", { args })` de `@tauri-apps/api/core`.
+
+## El bucle de la Jam
+
+- La Jam corre en un **procés fill** (`--jam-agent`): l'únic canal cap a la UI són
+  línies `JAM|<json>` a la sortida estàndard.
+- Crates implicats: `noorbit-jam` (eines), `noorbit-planner` (pla i pressupost),
+  `noorbit-guardian` (memòria i represa), `noorbit-git` (commits), `noorbit-persistence`
+  (estat i lliçons), `noorbit-reporter` (`REPORT.md`).
+- Abans de cada execució, `jam/commands.rs` exclou `.noorbit/`, `.noorbit-jam/` i
+  **`target/`** a `.git/info/exclude`: sense això, el `git add -A` commitejava la
+  compilació de Rust sencera i el `git clean -fd` l'esborraria entre tasques.
 
 ## Persistència
 

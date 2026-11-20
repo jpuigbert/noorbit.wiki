@@ -36,11 +36,51 @@ Exemples:
 3. Fes commits petits i enfocats.
 4. Abans d'obrir un PR, executa:
    ```bash
-   cargo check                     # a apps/desktop/src-tauri/
-   pnpm tsc --noEmit               # a apps/desktop/
-   pnpm vite build                 # a apps/desktop/
+   cargo check --all-targets       # a apps/desktop/src-tauri/
+   cargo test --lib                # a apps/desktop/src-tauri/
+   cargo test --workspace          # a crates/
+   pnpm typecheck                  # a apps/desktop/
+   pnpm lint
+   pnpm test
    ```
 5. Obre un PR explicant **què** canvies i **per què**. Adjoca captures si afecten la UI.
+
+## Portes de qualitat (CI)
+
+`.github/workflows/ci.yml` s'executa a **cada push a `main`** i a **cada pull request**,
+amb tres jobs:
+
+| Job | Què comprova |
+|---|---|
+| `frontend` | `pnpm typecheck`, `pnpm lint` (ESLint react-hooks), `pnpm test` (Vitest) i un **detector de selectors zustand inestables** (el patró `use…Store((s) => … .filter(/.map(/Object.values)` que ja ha causat dues vegades la finestra en blanc, React #185). |
+| `backend` | `pnpm build` (el `frontendDist` ha d'existir per al proc-macro `generate_context!`) + `cargo check --all-targets` + `cargo test --lib` amb les mateixes dependències de WebKit que el release. |
+| `crates` | `cargo check --workspace --all-targets` + `cargo test --workspace` (els crates de la Jam: són 100+ tests purs i no depenen de Tauri). |
+
+## Publicar una versió (release multiplaform)
+
+`.github/workflows/release.yml` construeix i publica els instal·ladors dels **tres
+sistemes operatius**:
+
+1. **Actualitza la versió** a `apps/desktop/src-tauri/tauri.conf.json`,
+   `apps/desktop/package.json` i `apps/desktop/src-tauri/Cargo.toml` (mateix valor a
+   tots tres).
+2. **Escriu les novetats** a l'entrada nova del `CHANGELOG.md` (el cos del commit del tag
+   es converteix en les notes del release).
+3. **Commit i etiqueta**:
+   ```bash
+   git add -A
+   git commit -m "v0.71.13-alpha: <resum de les novetats>"
+   git tag v0.71.13-alpha
+   git push origin main
+   git push origin v0.71.13-alpha   # els tags lightweight NO s'empenyen amb --follow-tags
+   ```
+4. La **CI** fa el resto: un job de portes de qualitat i després la matriu de build
+   (`macos-universal`, `windows`, `linux`), la **firma ad-hoc** de la `.app` a macOS
+   (amb regeneració del DMG), la publicació del release i la regeneració de
+   `versions.json`.
+
+Els releases vells **no s'esborren mai**: cada tag és un release independent i la versió
+nova passa a ser la «Latest» (`make_latest`).
 
 ## Afegeix una pàgina a la wiki
 

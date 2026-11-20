@@ -15,6 +15,31 @@ NoOrbit es connecta a **Blender** obert per executar scripts Python en directe i
 - Llegir l'escena (objectes, materials, càmeres) i mostrar-la a la UI.
 - Capturen de la viewport com a imatge per revisar resultats.
 - La IA pot generar scripts Blender a partir d'una descripció en llenguatge natural.
+- **Executar Blender en headless** (`@blender-headless:`) quan no hi ha cap Blender obert: la IA modela, texturitza i **exporta** sense dependent de la finestra.
+
+## Exportar i importar al motor: el pont d'actius
+
+Si la IA crea alguna cosa en Blender, pot deixar-la **directament dins del joc**:
+
+1. La IA exporta l'actiu (per exemple un `.glb`) a la carpeta **`EngineWork/Exports/`**
+   del projecte — que queda dins del repositori, versionable.
+2. La IA emet la directriu **`@import:`**:
+
+   ```text
+   @import: model.glb             # al motor detectat (Godot, Bevy o Unreal)
+   @import: godot model.glb       # forçant el destí
+   @import: unreal model.glb
+   ```
+
+3. NoOrbit resol el fitxer (per nom, ruta relativa o ruta absoluta) i l'importa:
+   - **Godot** → copia a `assets/`, crea l'escena `scenes/<nom>.tscn` que l'instancia i
+     reimporta en headless.
+   - **Bevy** → copia a `assets/` (el codi Rust el llegeix amb `asset_server.load`).
+   - **Unreal** → import real via la Remote Control API, que **verifica** que l'actiu s'ha
+     creat.
+
+**Res no s'importa automàticament**: sense la directriu `@import:` no es mou cap fitxer.
+El moment d'importar el decideix la IA. Veure [[Integració-Godot-i-Bevy]].
 
 ## Solució de problemes
 

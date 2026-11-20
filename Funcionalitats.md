@@ -41,6 +41,8 @@
 - Xat multi-sessió amb streaming en viu i **materialització automàtica** de fitxers.
 - **Proveïdor** configurable: Ollama, LM Studio, OpenAI-compatible, Anthropic, Venice… Les claus i URLs s'han **normalitzat** i els errors d'API (401/404/429) s'expliquen en català.
 - **Especialistes** amb rol, model i temperatura propis.
+- **Delegació** (`@use:`): un especialista pot cridar-ne un altre, i tots veuen la llista dels seus companys al *system prompt*.
+- **ECC de sèrie** (des de 0.71.13): **328 skills**, **72 especialistes** i regles comunes viatgen dins l'instal·lador; la IA nativa els consulta quan la petició hi encaixa.
 - **Skills** i **MCP** (Model Context Protocol).
 - **Reintents automàtics** si l'equip es queda sense memòria/context (veure [[IA-en-NoOrbit]]).
 - **Catàleg d'IAs** (des de 0.6.0): mida aproximada de cada model, censura, visió, generació d'imatges/vídeo.
@@ -60,8 +62,25 @@
 ## Eines de creació
 
 - **Blender**: connexió socket en viu, execució de scripts Python, vista prèvia d'escena.
-- **Unreal**: Remote Control API, build, launcher, scripts Python.
+- **Unreal**: Remote Control API, build, launcher, scripts Python i **agent MCP** (l'editor com a servidor d'eines).
+- **Godot 4** (des de 0.71.13): detecció del `project.godot`, execució **headless** real (`@godot: import | run | script | version`), importació d'actius i obertura de l'editor.
+- **Bevy** (des de 0.71.13): detecció del `Cargo.toml` amb `bevy`, ordres reals de `cargo` (`@bevy: check | build | run | test | clippy`) i importació d'actius a `assets/`.
+- **Pont d'actits** (des de 0.71.13): `@import:` porta el que la IA crea en Blender al motor detectat — a **Godot** crea l'escena `.tscn`, a **Bevy** deixa el fitxer a `assets/`, a **Unreal** l'importa via la Remote Control API. El moment d'importar el decideix la IA. Veure [[Integració-Godot-i-Bevy]].
 - **Playwright / navegador**: preview i proves E2E.
+
+## Vídeo (des de 0.71.13)
+
+- Menú superior **«Vídeo»** (entre «IA» i «Zip») amb 4 pestanyes: Inventari, Muntatge, Render i Exportar.
+- Pressupost de temps triable (de 10 min a 24 h) amb **aturada en sec** i progrés en directe.
+- **Director amb autocrítica**: mira els plans (durada, mida, moviment, negres, silenci), escriu el guió, es rellegeix i es corregeix, munta, renderitza i **verifica** el resultat.
+- Render amb `ffmpeg` (fusions reals, normalització a −16 LUFS, subtítols) i fitxer `.kdenlive` per a l'edició humana.
+- Si les eines no hi són, **no es trenba res**: la IA ho diu i continua amb el que pugui.
+
+## Veu (des de 0.71.13)
+
+- **Dictat al xat** amb un botó de micròfon al *composer*: el que dius s'escriu a l'entrada per revisar-lo.
+- Tres motors, el primer que estigui a punt: **macOS Speech** (sense clau), **whisper.cpp local** (100 % fora de línia) o qualsevol **proveïdor compatible OpenAI**.
+- L'àudio no queda enlloc: es desa en un fitxer temporal i **s'esborra** quan ja s'ha transcrit. `Esc` cancel·la el dictat sense transcrivre res.
 
 ## Mòbil natiu
 
